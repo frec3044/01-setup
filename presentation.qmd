@@ -1,0 +1,211 @@
+---
+title: "Could someone else repeat my work?"
+subtitle: "Module 1: Setup"
+format:
+  revealjs:
+    embed-resources: true
+---
+
+# January 19: How this course works
+
+## What this course is about
+
+Using data to answer environmental questions that matter to someone.
+
+-   Should a town plan on lake ice in 2040?
+-   Is nitrate getting worse in Iowa's rivers?
+-   Which forests should a client pay to protect?
+
+*Which environmental decision would you most like to improve?*
+
+## AI can write this code. Why take this course? {.smaller}
+
+AI can write R faster than any of us. It still needs someone to:
+
+-   Choose a question worth asking
+-   Know that the data are missing half of the winter
+-   Prove that an answer is right, or catch that it is not
+-   Take responsibility when the answer is wrong
+
+**You cannot check work that you do not understand.**
+
+## Three skills
+
+| | You learn to |
+|---|---|
+| **Write** | Solve a problem in R yourself |
+| **Direct** | Plan an analysis that a person or an AI could follow |
+| **Check** | Find out whether an answer is wrong |
+
+We start with writing. AI comes later, one role at a time.
+
+## How grades work {.smaller}
+
+| Work | Share |
+|---|---|
+| Module checks, on paper in class | 45% |
+| Final project: oral questions and team talk | 20% |
+| Written exam, April 29 | 10% |
+| "Explain it": 3 minutes on your own code | 5% |
+| Assignments | 15% |
+| Project repository | 5% |
+
+**80% of your grade is work you do in person.** Assignments prepare you for it.
+
+## What this means for you
+
+-   Coming to class matters. Most of the grade is earned here
+-   Doing the assignment yourself is the best way to prepare for the check
+-   Every check has a question about **your own** assignment
+-   Mistakes on assignments cost nothing if you fix them
+
+# Git and GitHub
+
+## An analysis nobody could repeat {.smaller}
+
+A coworker emails you their results:
+
+-   `analysis_final_v3_REAL.R`
+-   The first line is `setwd("C:/Users/pat/Desktop/new stuff")`
+-   The data file is not attached
+-   Pat has left the organization
+
+*A town council will vote on these results tomorrow. What would you do?*
+
+## What Git and GitHub do
+
+-   **Git** saves labeled snapshots of your project, so you can see what changed and go back
+-   **GitHub** keeps a copy online, for backup and sharing
+-   Both are used widely in science, government and industry
+
+## Words to know {.smaller}
+
+| Word | Meaning |
+|---|---|
+| Repository ("repo") | A project folder that Git tracks |
+| Template | A starter repository that you copy |
+| Clone | Copy a repository from GitHub to your computer |
+| Commit | Save a labeled snapshot on your computer |
+| Push | Send your commits to GitHub |
+| Pull | Bring changes from GitHub to your computer |
+
+## How it fits together
+
+![](img/git1.png){fig-alt="Diagram of how files move between a computer and GitHub when you clone, commit, push and pull."}
+
+## Set up your computer
+
+Work through **Part A** of `assignment/instructions.md`.
+
+-   Follow the steps in order
+-   Every computer is different, so expect problems
+-   Finished early? Help a neighbor, but let them do the typing
+
+# January 21: Make it repeatable
+
+## Start from a template
+
+1.  Open the template link on Canvas
+2.  **Use this template > Create a new repository**
+3.  Choose **Private**
+4.  Add me (GitHub username: rqthomas) as a collaborator
+5.  Clone it to your computer
+
+You will do this for every module.
+
+## Quarto
+
+One document holds your words, your code and your results.
+
+-   You write a `.qmd` file
+-   **Render** runs all of the code and makes a PDF
+-   If the data change, render again and everything updates
+
+## The cycle
+
+```{r}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.6
+#| fig-alt: "Four boxes joined by arrows: edit, render, commit, push. The first three happen on your computer. Push sends the work to GitHub."
+library(ggplot2)
+steps <- data.frame(
+  x = 1:4,
+  step = c("Edit", "Render", "Commit", "Push"),
+  what = c("change the file", "run it all", "save a snapshot", "send to GitHub"),
+  where = c(rep("computer", 3), "github")
+)
+ggplot(steps) +
+  geom_segment(
+    data = data.frame(x = 1:3),
+    aes(x = x + 0.40, xend = x + 0.60, y = 1, yend = 1),
+    arrow = arrow(length = unit(0.25, "cm")), linewidth = 1, color = "grey30"
+  ) +
+  geom_tile(aes(x, 1, fill = where), width = 0.78, height = 0.7) +
+  geom_text(aes(x, 1.1, label = step), size = 8, fontface = "bold", color = "white") +
+  geom_text(aes(x, 0.87, label = what), size = 4.8, color = "white") +
+  annotate("text", x = 2, y = 0.48, label = "On your computer. Repeat many times", size = 5.5) +
+  annotate("text", x = 4, y = 0.48, label = "On GitHub", size = 5.5) +
+  scale_fill_manual(values = c(computer = "#2c5f7c", github = "#7a3b2e")) +
+  coord_cartesian(xlim = c(0.55, 4.45), ylim = c(0.35, 1.45)) +
+  theme_void() +
+  theme(legend.position = "none")
+```
+
+## File paths
+
+Which one works on your partner's computer?
+
+``` r
+read_csv("C:/Users/pat/Desktop/new stuff/new_river_2024.csv")
+
+read_csv("data/new_river_2024.csv")
+```
+
+::: {.fragment}
+The second. It starts from the folder that holds the document, and the data travel with the project.
+:::
+
+## Code is for people to read
+
+``` r
+x<-river|>filter(flow_cfs>20000)|>arrange(desc(flow_cfs))
+```
+
+``` r
+high_flow <- river |>
+  filter(flow_cfs > 20000) |>
+  arrange(desc(flow_cfs))
+```
+
+One step per line, spaces, and names that mean something.
+
+## Describe your data
+
+Anyone who opens your project should be able to learn:
+
+-   What does one row mean? What are the units?
+-   Where did the data come from?
+-   **Who may use them?** "It was on the internet" is not permission
+
+## The test
+
+Send your project to a partner. They open it and click **Render**.
+
+They may not change anything, and you may not help.
+
+*Does it run?*
+
+## Common mistakes {.smaller}
+
+-   Rendering but not **committing**, or committing but not **pushing**
+-   The PDF on Canvas is older than the one on GitHub
+-   Only one commit
+-   Uploading to Canvas without checking how the PDF looks
+-   The code uses something that was made in the Console and is not in the document
+
+## Before Tuesday, January 26
+
+-   Finish the assignment and upload the PDF to Canvas
+-   Try `tutorial/practice.qmd` on paper
+-   Expect a 10-minute practice check. It is **not graded**

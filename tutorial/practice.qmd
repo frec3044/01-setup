@@ -1,0 +1,97 @@
+---
+title: "Setup practice"
+format:
+  html:
+    embed-resources: true
+---
+
+Use these problems to prepare for the practice check on January 26. Write your answer on paper first. Then open the solution.
+
+## 1. Four steps
+
+In your own words, what does each of these do? **Edit, render, commit, push.** Which ones change something on GitHub?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+- **Edit** changes the file on your computer.
+- **Render** runs the code from top to bottom and makes the output file, such as a PDF.
+- **Commit** saves a labeled snapshot on your computer.
+- **Push** sends your commits to GitHub.
+
+Only **push** changes GitHub.
+:::
+
+## 2. File paths
+
+The document is in the `assignment` folder, and the data are in `assignment/data`. Which path works on any computer?
+
+a.  `"C:/Users/sam/Desktop/setup/assignment/data/new_river_2024.csv"`
+b.  `"data/new_river_2024.csv"`
+c.  `"~/Downloads/new_river_2024.csv"`
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**b.** It starts from the folder that holds the document, and the data travel with the project. The other two point to places that exist only on one person's computer.
+:::
+
+## 3. It works for me
+
+A document runs line by line in RStudio, but **Render** gives this message:
+
+``` text
+Error: object 'river' not found
+```
+
+What is the most likely cause?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The author made `river` by typing in the Console, or in a chunk that comes later in the document. Rendering starts with an empty memory and runs from top to bottom, so everything must be created in the document, in order.
+:::
+
+## 4. Code style
+
+Rewrite this so that it is easy to read.
+
+``` r
+x<-river|>filter(flow_cfs>20000)|>arrange(desc(flow_cfs))
+```
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+``` r
+high_flow <- river |>
+  filter(flow_cfs > 20000) |>
+  arrange(desc(flow_cfs))
+```
+
+A name that says what it holds, one step per line, and spaces around `<-`, `|>` and `>`.
+:::
+
+## 5. Commit messages
+
+Which message is most useful in two months? Why?
+
+a.  "stuff"
+b.  "Final FINAL"
+c.  "Add plot of daily flow with labeled axes"
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**c.** It says what changed, so you can find that version again.
+:::
+
+## 6. Where is my work?
+
+You rendered and committed, but your instructor cannot see the change on GitHub. What did you forget?
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+You did not **push**. A commit stays on your computer until you push it.
+:::
